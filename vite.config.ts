@@ -1,9 +1,14 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
+import { viteSingleFile } from "vite-plugin-singlefile";
 import path from "path";
 
-export default defineConfig({
+// `vite build --mode artifact` genera un único HTML autocontenido para la
+// vista previa publicada como Artifact (dist-artifact/). El build normal no cambia.
+export default defineConfig(({ mode }) => ({
   server: { host: "::", port: 8080 },
-  plugins: [react()],
+  plugins: mode === "artifact" ? [react(), viteSingleFile()] : [react()],
+  define: mode === "artifact" ? { "import.meta.env.VITE_TARGET": JSON.stringify("artifact") } : {},
+  build: mode === "artifact" ? { outDir: "dist-artifact" } : {},
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
-});
+}));
