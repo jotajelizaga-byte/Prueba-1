@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { CAFETERIA } from "@/lib/cafeteria";
-import { ErrorEnvio, guardarMensaje } from "@/lib/datos";
+import { ErrorEnvio, guardarMensaje, modoDemo } from "@/lib/datos";
 
 type Campos = { nombre: string; email: string; mensaje: string };
 type Errores = Partial<Record<keyof Campos, string>>;
@@ -117,7 +117,11 @@ export function Contacto() {
             <button type="submit" className="btn-primario w-full sm:w-auto" disabled={estado === "enviando"}>
               {estado === "enviando" ? "Enviando…" : "Enviar"}
             </button>
-            <p className="text-xs text-tinta/60">Usamos tus datos solo para responder a tu mensaje.</p>
+            <p className="text-xs text-tinta/60">
+              {modoDemo
+                ? "Modo demostración: el mensaje se guarda solo en este navegador."
+                : "Usamos tus datos solo para responder a tu mensaje."}
+            </p>
           </form>
         )}
       </div>
