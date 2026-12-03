@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Paleta: canales RGB para usarlos con opacidad en Tailwind. */
+:root {
+  --crema: 246 238 225;   /* fondo de la página */
+  --papel: 255 250 242;   /* tarjetas y formulario */
+  --tinta: 43 29 21;      /* texto principal */
+  --tostado: 59 36 24;    /* marrón café: cabecera, footer, botones */
+  --canela: 176 98 48;    /* acento */
+  --espuma: 233 220 200;  /* crema de café con leche */
+  --linea: 214 196 172;   /* bordes y separadores */
+  --error: 168 45 32;
+  --ok: 46 110 62;
+  --sobre-canela: 255 255 255; /* texto sobre botón de acento */
+  --sobre-foto: 255 248 238;   /* texto sobre fotografía oscurecida */
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --crema: 30 21 16;
+    --papel: 42 30 23;
+    --tinta: 240 228 210;
+    --tostado: 20 13 9;
+    --canela: 222 150 96;
+    --espuma: 64 46 35;
+    --linea: 82 61 47;
+    --error: 240 128 110;
+    --ok: 132 196 146;
+    --sobre-canela: 30 21 16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --crema: 30 21 16;
+  --papel: 42 30 23;
+  --tinta: 240 228 210;
+  --tostado: 20 13 9;
+  --canela: 222 150 96;
+  --espuma: 64 46 35;
+  --linea: 82 61 47;
+  --error: 240 128 110;
+  --ok: 132 196 146;
+  --sobre-canela: 30 21 16;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-crema text-tinta font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { @apply font-display; text-wrap: balance; line-height: 1.15; }
+  img { max-width: 100%; height: auto; }
+  :focus-visible { outline: 3px solid rgb(var(--canela)); outline-offset: 2px; border-radius: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@layer components {
+  /* Margen lateral mínimo de 16 px que respeta las zonas seguras del móvil. */
+  .gutter {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition-colors min-h-[48px];
+  }
+  .btn-primario { @apply btn bg-canela text-sobreCanela hover:bg-canela/85; }
+  .btn-secundario { @apply btn border-2 border-sobreFoto/70 text-sobreFoto hover:bg-sobreFoto/10; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.18em] text-canela; }
+}
+
+/* Franja superior del móvil (zona segura) con el color de la cabecera. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: rgb(var(--tostado));
+}
